@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>灭建国队区域突围赛倒计时</title>
+<style>
+  body { font-family: sans-serif; text-align: center; padding-top: 80px; background: #111; color: #fff; }
+  h1 { font-size: 28px; }
+  #time { font-size: 56px; color: #ffd700; margin: 30px 0; }
+  p { color: #aaa; font-size: 14px; }
+</style>
+</head>
+<body>
+  <h1>灭建国队 · 路人王区域突围赛</h1>
+  <div id="time">加载中…</div>
+  <p>比赛日：2026 年 12 月 6 日，预计 14:00 开打（时间仅供参考，以官方通知为准）</p>
+  <script>
+    // 目标时间：2026-12-06 14:00（北京时间）
+    const target = new Date('2026-12-06T14:00:00+08:00');
+    function tick() {
+      const diff = target - new Date();
+      if (diff <= 0) {
+        document.getElementById('time').textContent = '比赛开始了，加油！';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor(diff % 86400000 / 3600000);
+      const m = Math.floor(diff % 3600000 / 60000);
+      const s = Math.floor(diff % 60000 / 1000);
+      document.getElementById('time').textContent =
+        d + ' 天 ' + h + ' 小时 ' + m + ' 分 ' + s + ' 秒';
+    }
+    tick();
+    setInterval(tick, 1000); // 每秒刷新一次
+  </script>
+</body>
+</html>
